@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BİT Final - Sınav Odaklı Notlar</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c; /* Sınav uyarısı için kırmızı */
+            --secondary: #3498db;
+            --bg: #fdfdfd;
+            --text: #333;
+            --light-gray: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text);
+            background-color: var(--bg);
+        }
+
+        /* Navigasyon */
+        nav {
+            background: var(--primary);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--secondary);
+        }
+
+        nav a.critical {
+            background: var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        /* İçerik Düzeni */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            scroll-margin-top: 80px; /* Menü çakışmasını önler */
+        }
+
+        h2 {
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        /* Özel Sınav Bölümü Tasarımı */
+        #sinav-ozel {
+            border: 3px solid var(--accent);
+            background-color: #fff9f9;
+            position: relative;
+        }
+
+        #sinav-ozel h2 {
+            color: var(--accent);
+            border-color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exam-badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Tablolar ve Listeler */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--light-gray);
+            font-weight: bold;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Grid Kartlar */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .card h3 { margin-top: 0; color: var(--primary); font-size: 1.1rem; }
+
+        code {
+            background: #e8e8e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 3rem;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#sinav-ozel" class="critical">⚠️ SINAVDA ÇIKABİLİR</a>
+    <a href="#kisayol">Kısayollar & Semboller</a>
+    <a href="#excel">Excel & Formüller</a>
+    <a href="#sunum">Sunum Teknikleri</a>
+    <a href="#web2">Web 2.0 Araçları</a>
+    <a href="#google">Google Arama</a>
+    <a href="#genel">Genel Terimler</a>
+</nav>
+
+<div class="container">
+
+    <section id="sinav-ozel">
+        <h2>🔥 Sınavda Çıkması Muhtemel Konular</h2>
+        <p>Notlarda <strong>"Sınav sorusu", "***", "Önemli"</strong> olarak işaretlenenler ve çıkma ihtimali yüksek kombinasyonlar:</p>
+
+        <div class="grid">
+            <div class="card">
+                <span class="exam-badge">KESİN BİL</span>
+                <h3>Excel Karmaşık İşlem Sorusu</h3>
+                <p><strong>Soru:</strong> E2 ile F5 toplamının, F16 ile E3 çarpımına bölümü?</p>
+                <p><strong>Formül:</strong> <code>=(E2+F5)/(F16*E3)</code></p>
+                <p>Alternatif: <code>=TOPLA(E2;F5)/ÇARPIM(F16;E3)</code></p>
+            </div>
+
+            <div class="card">
+                <span class="exam-badge">KLAVYE</span>
+                <h3>Zor Sembol Kombinasyonları</h3>
+                <ul>
+                    <li><strong>{ (Süslü Parantez):</strong> <code>AltGr + 7</code></li>
+                    <li><strong>} (Kapa Süslü):</strong> <code>AltGr + 0</code></li>
+                    <li><strong>[ (Köşeli Parantez):</strong> <code>AltGr + 8</code></li>
+                    <li><strong>] (Kapa Köşeli):</strong> <code>AltGr + 9</code></li>
+                    <li><strong>/ (Taksim):</strong> <code>Shift + 7</code></li>
+                    <li><strong>Üslü Sayı (x²):</strong> "Üst Simge" tuşu kullanılır.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="exam-badge">DİKKAT</span>
+                <h3>Veri Akışı ve İnternet</h3>
+                <p><strong>Soru:</strong> Veri akışını sağlayan tek yapı internet midir?</p>
+                <p><strong>Cevap:</strong> Hayır. <strong>Bluetooth</strong> ve <strong>Kızılötesi</strong> de (kısa mesafede ve zor olsa da) veri akışı sağlar.</p>
+            </div>
+
+            <div class="card">
+                <span class="exam-badge">KARIŞTIRMA</span>
+                <h3>Yakınlaştırma Kısayolu</h3>
+                <p>Sayfayı yakınlaştırıp uzaklaştırmak için:</p>
+                <p><code>CTRL + Fare Tekerleği</code></p>
+            </div>
+
+             <div class="card">
+                <span class="exam-badge">SUNUM</span>
+                <h3>İdeal Satır Sayısı</h3>
+                <p>Bir sunum slaydında ideal satır sayısı <strong>5 ile 8 satır</strong> arasındadır. Tıka basa dolu olmamalıdır.</p>
+            </div>
+            
+            <div class="card">
+                <span class="exam-badge">ARAMA</span>
+                <h3>Dosya Uzantısı Arama</h3>
+                <p>Belirli bir konudaki PDF'leri bulmak için:</p>
+                <p><code>"Öğrenme kuramları" filetype:pdf</code></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kisayol">
+        <h2>Klavye Kısayolları ve Word</h2>
+        <table>
+            <tr>
+                <th>Kısayol</th>
+                <th>İşlevi</th>
+            </tr>
+            <tr><td>CTRL + C</td><td>Seçili metni kopyalar</td></tr>
+            <tr><td>CTRL + V</td><td>Yapıştırır</td></tr>
+            <tr><td>CTRL + X</td><td>Kes (Taşı)</td></tr>
+            <tr><td>CTRL + S</td><td>Dosyayı kaydeder</td></tr>
+            <tr><td>CTRL + A</td><td>Tüm metni seçer</td></tr>
+            <tr><td>CTRL + Z</td><td>Geri Al (Bir adım önce)</td></tr>
+            <tr><td>CTRL + Y</td><td>İleri Al (Yinele)</td></tr>
+            <tr><td>CTRL + F</td><td>Kelime arama / Bul</td></tr>
+            <tr><td>CTRL + N</td><td>Yeni boş sayfa açar</td></tr>
+            <tr><td>CTRL + W</td><td>Sayfayı kapatır</td></tr>
+        </table>
+
+        <h3>Word Simgeleri ve Anlamları</h3>
+        <ul>
+            <li><strong>K:</strong> Metni <strong>Kalın</strong> yapar.</li>
+            <li><strong>T:</strong> Metni <em>İtalik</em> yapar.</li>
+            <li><strong>A (Altı Çizili):</strong> Metnin altını çizer.</li>
+            <li><strong>x²:</strong> Üst simge (Matematiksel üsler için).</li>
+            <li><strong>x₂:</strong> Alt simge (Kimyasal formüller vb. için).</li>
+            <li><strong>ab (Üzeri Çizili):</strong> Metnin ortasından çizgi geçirir.</li>
+            <li><strong>Satır Aralığı:</strong> Ardışık iki satır arasındaki mesafedir.</li>
+        </ul>
+    </section>
+
+    <section id="excel">
+        <h2>Excel Formülleri ve Mantığı</h2>
+        <p>Excel'de kutucuklara <strong>Hücre</strong> denir (Örn: A1, C5). İşlemler her zaman <code>=</code> işareti ile başlar.</p>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>Temel İşlemler</h3>
+                <p><strong>Toplama:</strong> <code>=TOPLA(A1;A2)</code> veya <code>=A1+A2</code></p>
+                <p><strong>Çıkarma:</strong> <code>=A1-A2</code></p>
+                <p><strong>Çarpma:</strong> <code>=ÇARPIM(A1;A2)</code> veya <code>=A1*A2</code></p>
+                <p><strong>Bölme:</strong> <code>=BÖLÜM(A1;A2)</code> veya <code>=A1/A2</code></p>
+            </div>
+            
+            <div class="card">
+                <h3>Mantıksal ve Aralık İşlemleri</h3>
+                <p><strong>Ortalama:</strong> <code>=ORTALAMA(E2;F2)</code></p>
+                <p><strong>Eğer (Koşul):</strong> <code>=EĞER(G2>70; "Geçti"; "Kaldı")</code></p>
+                <p><strong>Aralık Belirtme (:):</strong> <code>E2:E9</code> (E2'den E9'a kadar olan tüm hücreleri kapsar).</p>
+                <p><strong>Tekil Seçim (;):</strong> <code>E2;E9</code> (Sadece E2 ve E9 hücrelerini kapsar).</p>
+            </div>
+        </div>
+        <p><em>Not: Excel'de hassas arama yapmak için Veri > Filtrele yolu izlenir.</em></p>
+    </section>
+
+    <section id="sunum">
+        <h2>Etkili Sunum Hazırlama Teknikleri</h2>
+        <ul>
+            <li><strong>Yazı Tipi:</strong> Tırnaklı (Serif) fontlar ekranda zor okunur. <strong>Sans-serif</strong> (Arial, Calibri) fontlar tercih edilmelidir.</li>
+            <li><strong>Harfler:</strong> Tamamı BÜYÜK HARF kullanılmamalıdır, okumayı zorlaştırır.</li>
+            <li><strong>Zıtlık (Kontrast):</strong> Koyu zemin üzerine açık yazı (veya tam tersi) kullanılmalıdır.</li>
+            <li><strong>Animasyon:</strong> Dikkat dağıtıcı olmamalı, sade ve amaca yönelik olmalıdır.</li>
+            <li><strong>Tutarlılık:</strong> Tüm slaytlarda aynı yazı tipi ve başlık düzeni kullanılmalıdır.</li>
+            <li><strong>Görsellik:</strong> Resimler rastgele dağıtılmamalı, metinle ilişkili olmalıdır.</li>
+        </ul>
+    </section>
+
+    <section id="web2">
+        <h2>Web 2.0 Araçları ve Kullanım Alanları</h2>
+        <p>Web 2.0; kullanıcının içerik ürettiği, paylaştığı ve etkileşime girdiği sistemdir (Örn: Sosyal Medya, Bloglar).</p>
+        
+        <table>
+            <tr><th>Araç Adı</th><th>Ne İşe Yarar?</th></tr>
+            <tr><td><strong>Kahoot!</strong></td><td>Oyun tabanlı test ve sınav hazırlama aracı.</td></tr>
+            <tr><td><strong>Canva</strong></td><td>Afiş, sunum, sosyal medya görseli tasarım aracı.</td></tr>
+            <tr><td><strong>Padlet</strong></td><td>Dijital pano uygulaması (İşbirlikli çalışma).</td></tr>
+            <tr><td><strong>Prezi</strong></td><td>Tek bir tuval üzerinde hareketli/dinamik sunumlar hazırlar.</td></tr>
+            <tr><td><strong>Voki</strong></td><td>Seslendirilebilen karakterler (avatar) oluşturma aracı.</td></tr>
+            <tr><td><strong>Phet</strong></td><td>Fizik, Kimya, Matematik deney simülasyonları.</td></tr>
+            <tr><td><strong>Nearpod</strong></td><td>Etkileşimli sunum ve ders anlatım aracı.</td></tr>
+            <tr><td><strong>Coggle / MindMeister</strong></td><td>Zihin ve kavram haritaları oluşturma.</td></tr>
+            <tr><td><strong>Tricider</strong></td><td>Beyin fırtınası ve tartışma/oylama platformu.</td></tr>
+            <tr><td><strong>Story Board That</strong></td><td>Dijital hikaye ve çizgi roman oluşturma.</td></tr>
+            <tr><td><strong>Thinglink</strong></td><td>Resimlerin üzerine not/video/ses ekleme.</td></tr>
+            <tr><td><strong>Powtoon</strong></td><td>Animasyonlu sunum ve video hazırlama.</td></tr>
+        </table>
+    </section>
+
+    <section id="google">
+        <h2>Etkili Google Arama Teknikleri</h2>
+        <ul>
+            <li><strong>site:</strong> Aramayı belirli bir sitede yapar. <br><em>Örn:</em> <code>site:meb.gov.tr sınav</code> (Sadece MEB sitesinde sınav arar).</li>
+            <li><strong>filetype:</strong> Belirli dosya türlerini arar. <br><em>Örn:</em> <code>filetype:pdf bilişim</code> (Bilişim ile ilgili PDF dosyalarını bulur).</li>
+            <li><strong>related:</strong> Benzer siteleri bulur. <br><em>Örn:</em> <code>related:milliyet.com.tr</code></li>
+            <li><strong>"" (Çift Tırnak):</strong> Tam eşleşme arar. Kelime grubunu bozmadan arar. <br><em>Örn:</em> <code>"yapay zeka mühendisliği"</code></li>
+            <li><strong>- (Eksi):</strong> İstenmeyen kelimeyi hariç tutar. <br><em>Örn:</em> <code>jaguar -araba</code> (Araba olmayan jaguar hayvanını arar).</li>
+            <li><strong>define: / tanım:</strong> Kelime anlamını bulur.</li>
+            <li><strong>weather:</strong> Hava durumunu gösterir.</li>
+            <li><strong>Hesap Makinesi:</strong> Arama çubuğuna işlem yazarak sonuç alabilirsiniz (Örn: 50*12).</li>
+        </ul>
+    </section>
+
+    <section id="genel">
+        <h2>Genel Terimler ve Uzantılar</h2>
+        
+        <h3>İnternet Kavramları</h3>
+        <ul>
+            <li><strong>WWW:</strong> World Wide Web (Dünya çapında ağ).</li>
+            <li><strong>HTML:</strong> Web sayfalarını oluşturan işaretleme dili.</li>
+            <li><strong>HTTP:</strong> Web sayfalarının aktarılmasını sağlayan protokol.</li>
+            <li><strong>URL:</strong> Web sitesi adresi (Standart kaynak bulucu).</li>
+            <li><strong>IP Adresi:</strong> İnternete bağlı cihazların kimlik numarası (Örn: 193.140.x.x).</li>
+            <li><strong>DNS:</strong> Alan adı sistemi. IP numaralarını (192.168...) site isimlerine (google.com) çevirir.</li>
+        </ul>
+
+        <h3>Alan Adı Uzantıları</h3>
+        <div class="grid">
+            <div class="card"><strong>.gov:</strong> Devlet kurumları (Government)</div>
+            <div class="card"><strong>.edu:</strong> Üniversiteler (Education)</div>
+            <div class="card"><strong>.k12:</strong> Lise ve İlköğretim okulları</div>
+            <div class="card"><strong>.org:</strong> Kar amacı gütmeyen kuruluşlar (Vakıf vb.)</div>
+            <div class="card"><strong>.com:</strong> Ticari şirketler (Commercial)</div>
+            <div class="card"><strong>.mil:</strong> Askeri kuruluşlar</div>
+            <div class="card"><strong>.bel:</strong> Belediyeler</div>
+        </div>
+
+        <h3>Dosya Uzantıları</h3>
+        <ul>
+            <li><strong>.docx:</strong> Microsoft Word</li>
+            <li><strong>.xlsx:</strong> Microsoft Excel</li>
+            <li><strong>.pptx:</strong> PowerPoint Sunum</li>
+            <li><strong>.pdf:</strong> Taşınabilir Belge (Değiştirilemez format)</li>
+            <li><strong>.jpg / .png / .jpeg:</strong> Resim dosyaları</li>
+        </ul>
+        
+        <h3>İnternet Güvenliği ve Aile</h3>
+        <p>Çocukların internetteki risklerden korunması için:</p>
+        <ul>
+            <li>Bilgisayar ortak alanda kullanılmalıdır.</li>
+            <li>Süre kısıtlaması getirilmelidir.</li>
+            <li>Ebeveyn kontrol yazılımları kullanılmalıdır.</li>
+            <li>Çocuklar, sanal ortamda tanıştıkları kişilerin gerçek kimliklerinin farklı olabileceği konusunda uyarılmalıdır.</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>Başarılar Dileriz! - BİT Final Çalışma Notları 2026</p>
+</footer>
+
+</body>
+</html>
