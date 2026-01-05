@@ -12,6 +12,7 @@
             --bg: #fdfdfd;
             --text: #333;
             --light-gray: #ecf0f1;
+            --nav-height: 60px; /* Menü yüksekliği sabiti */
         }
 
         body {
@@ -22,132 +23,199 @@
             background-color: var(--bg);
         }
 
-        /* Navigasyon */
-        nav {
+        /* --- YENİ NAVİGASYON CSS --- */
+        .navbar {
             background: var(--primary);
-            padding: 1rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            height: var(--nav-height);
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            align-items: center;
+            font-size: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 999;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 0 20px;
         }
 
-        nav a {
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* Hamburger Menü İkonu (Başlangıçta gizli) */
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            gap: 10px;
+        }
+
+        .nav-links {
             color: white;
             text-decoration: none;
+            padding: 0.5rem 1rem;
             font-weight: bold;
-            padding: 8px 15px;
             border-radius: 4px;
-            transition: background 0.3s;
+            transition: all 0.3s ease;
+            white-space: nowrap; /* Yazıların alt satıra geçmesini engeller */
         }
 
-        nav a:hover {
-            background: var(--secondary);
+        .nav-links:hover {
+            background-color: var(--secondary);
         }
 
-        nav a.critical {
+        .nav-links.critical {
             background: var(--accent);
-            animation: pulse 2s infinite;
+        }
+        .nav-links.critical:hover {
+             background: #c0392b;
         }
 
-        /* İçerik Düzeni */
+        /* --- MOBİL GÖRÜNÜM (768px altı) --- */
+        @media screen and (max-width: 960px) {
+            .navbar {
+                justify-content: flex-start; /* Mobilde sola yasla */
+            }
+
+            .navbar-container {
+                justify-content: flex-start;
+                max-width: 100%;
+            }
+            
+            /* Menü linklerini gizle ve dikey yap */
+            .nav-menu {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: var(--nav-height); /* Navbar'ın hemen altından başla */
+                left: -100%; /* Ekranın soluna gizle */
+                opacity: 1;
+                transition: all 0.5s ease;
+                background-color: var(--primary); /* Menü arka planı */
+                padding-bottom: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            /* 'active' sınıfı eklendiğinde menüyü ekrana getir */
+            .nav-menu.active {
+                left: 0;
+                opacity: 1;
+                z-index: 998;
+            }
+            
+            .nav-item {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .nav-links {
+                text-align: center;
+                padding: 1rem;
+                width: 100%;
+                display: table;
+            }
+
+            /* Hamburger İkonunu Göster ve Şekillendir */
+            .menu-toggle {
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                margin-right: auto; /* Sola yasla */
+            }
+
+            .menu-toggle .bar {
+                width: 25px;
+                height: 3px;
+                margin: 3px auto;
+                transition: all 0.3s ease-in-out;
+                background: white;
+                border-radius: 10px;
+            }
+            
+            /* Hamburger animasyonu (Opsiyonel - çarpı olur) */
+            .menu-toggle.is-active .bar:nth-child(2) { opacity: 0; }
+            .menu-toggle.is-active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+            .menu-toggle.is-active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+        }
+
+        /* --- DİĞER İÇERİK CSS'LERİ (Değişmedi) --- */
         .container {
             max-width: 1000px;
             margin: 2rem auto;
             padding: 0 20px;
         }
-
         section {
             background: white;
             margin-bottom: 2rem;
             padding: 2rem;
             border-radius: 10px;
             border: 1px solid #ddd;
-            scroll-margin-top: 80px; /* Menü çakışmasını önler */
+            scroll-margin-top: 80px;
         }
-
         h2 {
             border-bottom: 3px solid var(--secondary);
             padding-bottom: 10px;
             color: var(--primary);
             margin-top: 0;
         }
-
-        /* Özel Sınav Bölümü Tasarımı */
         #sinav-ozel {
             border: 3px solid var(--accent);
             background-color: #fff9f9;
-            position: relative;
         }
-
         #sinav-ozel h2 {
             color: var(--accent);
             border-color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
-
         .exam-badge {
             background: var(--accent);
             color: white;
             padding: 5px 10px;
             font-size: 0.8rem;
             border-radius: 20px;
-            text-transform: uppercase;
             font-weight: bold;
             display: inline-block;
             margin-bottom: 10px;
         }
-
-        /* Tablolar ve Listeler */
         table {
             width: 100%;
             border-collapse: collapse;
             margin: 15px 0;
             background: white;
         }
-
         th, td {
             border: 1px solid #ddd;
             padding: 12px;
             text-align: left;
         }
-
-        th {
-            background-color: var(--light-gray);
-            font-weight: bold;
-        }
-
-        ul, ol {
-            padding-left: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        /* Grid Kartlar */
+        th { background-color: var(--light-gray); font-weight: bold; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 8px; }
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
             margin-top: 20px;
         }
-
         .card {
             background: #f8f9fa;
             padding: 15px;
             border-radius: 8px;
             border-left: 4px solid var(--secondary);
         }
-
         .card h3 { margin-top: 0; color: var(--primary); font-size: 1.1rem; }
-
         code {
             background: #e8e8e8;
             padding: 2px 6px;
@@ -156,7 +224,6 @@
             color: #d32f2f;
             font-weight: bold;
         }
-
         footer {
             text-align: center;
             padding: 2rem;
@@ -164,24 +231,42 @@
             border-top: 1px solid #ddd;
             margin-top: 3rem;
         }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
     </style>
 </head>
 <body>
 
-<nav>
-    <a href="#sinav-ozel" class="critical">⚠️ SINAVDA ÇIKABİLİR</a>
-    <a href="#kisayol">Kısayollar & Semboller</a>
-    <a href="#excel">Excel & Formüller</a>
-    <a href="#sunum">Sunum Teknikleri</a>
-    <a href="#web2">Web 2.0 Araçları</a>
-    <a href="#google">Google Arama</a>
-    <a href="#genel">Genel Terimler</a>
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#sinav-ozel" class="nav-links critical">⚠️ SINAVDA ÇIKABİLİR</a>
+            </li>
+            <li class="nav-item">
+                <a href="#kisayol" class="nav-links">Kısayollar</a>
+            </li>
+            <li class="nav-item">
+                <a href="#excel" class="nav-links">Excel</a>
+            </li>
+            <li class="nav-item">
+                <a href="#sunum" class="nav-links">Sunum</a>
+            </li>
+            <li class="nav-item">
+                <a href="#web2" class="nav-links">Web 2.0</a>
+            </li>
+            <li class="nav-item">
+                <a href="#google" class="nav-links">Google Arama</a>
+            </li>
+             <li class="nav-item">
+                <a href="#genel" class="nav-links">Genel Terimler</a>
+            </li>
+        </ul>
+    </div>
 </nav>
 
 <div class="container">
@@ -391,6 +476,28 @@
 <footer>
     <p>Başarılar Dileriz! - BİT Final Çalışma Notları 2026</p>
 </footer>
+
+<script>
+    const menuToggle = document.querySelector('#mobile-menu');
+    const navLinks = document.querySelector('.nav-menu');
+    const navItemLinks = document.querySelectorAll('.nav-links');
+
+    // Menü butonuna tıklayınca aç/kapa
+    menuToggle.addEventListener('click', function() {
+        menuToggle.classList.toggle('is-active');
+        navLinks.classList.toggle('active');
+    });
+
+    // Menüdeki bir linke tıklayınca menüyü kapat
+    navItemLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 960) { // Sadece mobilde kapat
+                menuToggle.classList.remove('is-active');
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
